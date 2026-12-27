@@ -3,6 +3,7 @@
 A simple tip calculator that works out the tip, the total bill, and what each person pays when the bill is split, updating live as you type.
 
 ## What it does
+- Lets you pick a currency (USD $, EUR €, GBP £, INR ₹) for all results and remembers the choice in the browser.
 - Takes a bill amount and a tip percentage, using preset buttons (5%, 10%, 15%, 20%) or a custom value.
 - Splits the bill among any number of people.
 - Displays the tip amount, total bill, tip per person, and total per person, updated as you type.
@@ -10,16 +11,17 @@ A simple tip calculator that works out the tip, the total bill, and what each pe
 
 ## How to use
 1. Open `index.html` in your browser.
-2. Enter the bill amount.
-3. Pick a preset tip or type a custom percentage.
-4. Enter the number of people splitting the bill.
-5. Read the tip and the total per person. Click "Reset" to start over.
+2. Choose your currency from the Currency list (USD by default).
+3. Enter the bill amount.
+4. Pick a preset tip or type a custom percentage.
+5. Enter the number of people splitting the bill.
+6. Read the tip and the total per person. Click "Reset" to start over (the chosen currency stays).
 
 ## Concepts practiced
 - Reading and validating form input with `parseFloat()` and `Number.isInteger()`
 - Listening for `input` and `click` events to update the page live
 - Toggling classes and `aria-pressed` to show the active preset button
-- Formatting money values with `toFixed(2)`
+- Formatting money values with `Intl.NumberFormat`, with a `toFixed(2)` fallback
 - Guarding against edge cases such as an empty bill or zero people
 
 ## What I learned

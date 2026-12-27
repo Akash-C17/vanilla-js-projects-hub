@@ -1,9 +1,18 @@
 (() => {
   "use strict";
 
-  const CURRENCY = "$";
+  const DEFAULT_CURRENCY = "USD";
+  const CURRENCIES = {
+    USD: { symbol: "$" },
+    EUR: { symbol: "€" },
+    GBP: { symbol: "£" },
+    INR: { symbol: "₹" },
+  };
+  const CURRENCY_KEY = "tip-calculator:currency";
   const DEFAULT_TIP = 15;
 
+  const currencySelect = document.getElementById("currency");
+  const currencyStatus = document.getElementById("currency-status");
   const billInput = document.getElementById("bill");
   const customInput = document.getElementById("custom-tip");
   const peopleInput = document.getElementById("people");
@@ -25,8 +34,41 @@
   };
 
   let selectedPreset = DEFAULT_TIP; // null when a custom tip is in use
+  let currency = DEFAULT_CURRENCY;
 
-  const formatMoney = (value) => `${CURRENCY}${value.toFixed(2)}`;
+  function loadCurrency() {
+    try {
+      const stored = localStorage.getItem(CURRENCY_KEY);
+      return Object.prototype.hasOwnProperty.call(CURRENCIES, stored)
+        ? stored
+        : DEFAULT_CURRENCY;
+    } catch (error) {
+      return DEFAULT_CURRENCY;
+    }
+  }
+
+  function saveCurrency(code) {
+    try {
+      localStorage.setItem(CURRENCY_KEY, code);
+      currencyStatus.textContent = "";
+    } catch (error) {
+      currencyStatus.textContent =
+        "Currency applied for this session (storage unavailable).";
+    }
+  }
+
+  function formatMoney(value) {
+    try {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(value);
+    } catch (error) {
+      return `${CURRENCIES[currency].symbol}${value.toFixed(2)}`;
+    }
+  }
 
   function setError(input, messageEl, message) {
     messageEl.textContent = message;
@@ -121,6 +163,18 @@
     calculate();
   });
 
+  currencySelect.addEventListener("change", () => {
+    currency = Object.prototype.hasOwnProperty.call(
+      CURRENCIES,
+      currencySelect.value,
+    )
+      ? currencySelect.value
+      : DEFAULT_CURRENCY;
+    currencySelect.value = currency;
+    saveCurrency(currency);
+    calculate();
+  });
+
   billInput.addEventListener("input", calculate);
   peopleInput.addEventListener("input", calculate);
 
@@ -136,6 +190,8 @@
     billInput.focus();
   });
 
+  currency = loadCurrency();
+  currencySelect.value = currency;
   highlightPreset(selectedPreset);
   calculate();
 })();
