@@ -608,14 +608,54 @@
     habitTableFoot.appendChild(footRow);
   }
 
-  // Color picker binding helper
+  // Color picker binding helper: radiogroup with roving tabindex and arrow keys
   function bindColorPicker(container, onSelect) {
+    function select(swatch) {
+      const color = swatch.dataset.color;
+      setPickerColor(container, color);
+      onSelect(color);
+    }
+
     container.addEventListener("click", (e) => {
       const btn = e.target.closest(".color-swatch");
       if (!btn) return;
-      const color = btn.dataset.color;
-      setPickerColor(container, color);
-      onSelect(color);
+      select(btn);
+    });
+
+    container.addEventListener("keydown", (e) => {
+      const current = e.target.closest(".color-swatch");
+      if (!current) return;
+      const swatches = Array.from(container.querySelectorAll(".color-swatch"));
+      const index = swatches.indexOf(current);
+      const last = swatches.length - 1;
+      let nextIndex = null;
+      switch (e.key) {
+        case "ArrowRight":
+        case "ArrowDown":
+          nextIndex = index === last ? 0 : index + 1;
+          break;
+        case "ArrowLeft":
+        case "ArrowUp":
+          nextIndex = index === 0 ? last : index - 1;
+          break;
+        case "Home":
+          nextIndex = 0;
+          break;
+        case "End":
+          nextIndex = last;
+          break;
+        case " ":
+        case "Enter":
+          e.preventDefault();
+          select(current);
+          return;
+        default:
+          return;
+      }
+      e.preventDefault();
+      const next = swatches[nextIndex];
+      select(next);
+      next.focus();
     });
   }
 
@@ -624,6 +664,7 @@
       const match = swatch.dataset.color === color;
       swatch.classList.toggle("is-selected", match);
       swatch.setAttribute("aria-checked", String(match));
+      swatch.tabIndex = match ? 0 : -1;
     });
   }
 

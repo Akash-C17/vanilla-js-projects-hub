@@ -36,6 +36,7 @@ Open `index.html` directly in any modern web browser—no installation, server, 
 
 - **Local-timezone-safe date math**: Computing Monday-aligned week ranges and `YYYY-MM-DD` date keys from local `Date` components avoids off-by-one day bugs caused by UTC conversions (`toISOString()`).
 - **Accessible dual-layout rendering**: Keeping desktop table cells and mobile card buttons synchronized from a single state model while preserving `aria-pressed`, `aria-label`, and `role="progressbar"` attributes.
+- **Radio groups from scratch**: The color swatches follow the ARIA radio-group pattern: only the selected swatch is in the Tab order (roving `tabindex`), and Arrow keys move both focus and selection, with Space/Enter selecting the focused swatch.
 - **Native `<dialog>` and touch ergonomics**: Using the browser's built-in modal API (`showModal()` / `close()`) alongside horizontal swipe thresholds (`touchstart` / `touchend`) without external UI libraries.
 - **Safe DOM updates & scoped storage**: Rendering user-provided habit names strictly with `textContent` to prevent XSS and prefixing `localStorage` keys cleanly per project.
 

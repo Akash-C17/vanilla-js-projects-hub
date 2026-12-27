@@ -428,6 +428,11 @@ select {
   box-shadow: 0 0 0 2px var(--text);
 }
 
+.color-swatch:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
 /* Buttons */
 .btn-primary,
 .btn-secondary,
