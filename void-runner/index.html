@@ -18,7 +18,9 @@
 
     <section class="game-shell" aria-label="Void Runner game">
       <div class="game-stage">
-        <canvas id="game-canvas" width="800" height="600" aria-label="Game area"></canvas>
+        <canvas id="game-canvas" width="800" height="600" tabindex="0"
+          aria-label="Void Runner game area" aria-describedby="control-help"></canvas>
+        <p class="visually-hidden" id="control-help">Use the Arrow keys or W, A, S, D to move your square. Press P or Escape to pause and resume.</p>
         <div class="hud">
           <p id="score-display">Score <span id="score-value">0</span></p>
           <p id="best-display">Best <span id="best-value">0</span></p>
@@ -28,8 +30,8 @@
           <div class="overlay-card">
             <p class="eyebrow">NEON ARCADE</p>
             <h2 id="start-title">Void Runner</h2>
-            <p class="screen-copy">Guide your square with your mouse or finger. Collect the green orbs, dodge the red squares, and survive as the pace picks up.</p>
-            <p class="key-hint">P or Esc pauses the game.</p>
+            <p class="screen-copy">Guide your square with your mouse, finger, or the Arrow keys and W A S D. Collect the green orbs, dodge the red squares, and survive as the pace picks up.</p>
+            <p class="key-hint">Arrow keys or WASD move. P or Esc pauses the game.</p>
             <button class="button button-primary" id="start-button" type="button">Start Game</button>
           </div>
         </section>

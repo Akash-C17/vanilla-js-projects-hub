@@ -72,6 +72,12 @@ button { font: inherit; }
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 40px 40px;
+  outline: none;
+}
+
+#game-canvas:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
 }
 
 .hud {
@@ -215,6 +221,8 @@ button { font: inherit; }
 }
 
 button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+
 
 @media (max-width: 480px) {
   body { padding: 1.5rem 0.65rem; }

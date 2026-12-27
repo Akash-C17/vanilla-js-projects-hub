@@ -11,7 +11,7 @@ Void Runner is based on a simple idea: keep moving, collect items, and stay away
 
 - Simple and easy-to-understand gameplay.
 - Neon-style game design.
-- Mouse and touch controls.
+- Mouse, touch and keyboard controls (Arrow keys or W A S D).
 - Collectibles that give 10 points.
 - Moving enemies that the player needs to avoid.
 - Score and best score display.
@@ -22,7 +22,7 @@ Void Runner is based on a simple idea: keep moving, collect items, and stay away
 
 1. Open the game in your browser.
 2. Click the Start button to begin.
-3. Move your player using the mouse or touch screen.
+3. Move your player using the mouse, touch screen, Arrow keys or W A S D.
 4. Collect items to increase your score.
 5. Avoid enemies to stay in the game.
 6. Try to survive longer and beat your previous high score.
@@ -31,8 +31,11 @@ Void Runner is based on a simple idea: keep moving, collect items, and stay away
 
 - Mouse: Move the player.
 - Touch: Move the player on mobile devices.
+- Keyboard: Arrow keys or W, A, S, D move the player. Diagonal moves are not faster than straight ones, and the player stays inside the play area.
+- P or Esc: Pause or resume the game. Movement keys do nothing while the game is ready, paused or over.
 - Start Button: Start the game.
-- Pause Button: Pause the game, if available.
+- Pause Button: Pause or resume the game, if available.
+- Tab moves focus to the game canvas and buttons; the canvas has a visible focus outline and screen-reader control help.
 
 ## Technologies Used
 

@@ -4,6 +4,7 @@
   const WIDTH = 800;
   const HEIGHT = 600;
   const MIN_SPAWN_DISTANCE = 140;
+  const KEY_SPEED = 320; // logical pixels per second for keyboard movement
   const storage = window.VoidRunnerStorage;
   const sound = window.VoidRunnerSound;
   const particles = window.VoidRunnerParticles;
@@ -30,6 +31,7 @@
     muted: false,
     player: { x: WIDTH / 2 - 10, y: HEIGHT / 2 - 10, size: 20 },
     target: { x: WIDTH / 2, y: HEIGHT / 2 },
+    keyboard: { x: 0, y: 0 },
     collectible: { x: 0, y: 0, radius: 8 },
     enemies: [],
     particles: [],
@@ -205,6 +207,7 @@
     state.status = "running";
     startScreen.hidden = true;
     announcement.textContent = "";
+    canvas.focus({ preventScroll: true });
     updateControls();
     queueFrame();
   }
@@ -215,6 +218,7 @@
     state.status = "running";
     gameOverScreen.hidden = true;
     announcement.textContent = "";
+    canvas.focus({ preventScroll: true });
     updateControls();
     queueFrame();
   }
@@ -235,6 +239,7 @@
     state.lastTime = null;
     pauseScreen.hidden = true;
     announcement.textContent = "Game resumed.";
+    canvas.focus({ preventScroll: true });
     updateControls();
     queueFrame();
   }
@@ -260,6 +265,13 @@
     if (state.status !== "running") return;
 
     const playerSize = state.player.size;
+    const half = playerSize / 2;
+    if (state.keyboard.x !== 0 || state.keyboard.y !== 0) {
+      const stepX = state.keyboard.x * KEY_SPEED * deltaTime;
+      const stepY = state.keyboard.y * KEY_SPEED * deltaTime;
+      state.target.x = Math.max(half, Math.min(WIDTH - half, state.target.x + stepX));
+      state.target.y = Math.max(half, Math.min(HEIGHT - half, state.target.y + stepY));
+    }
     const targetX = Math.max(0, Math.min(WIDTH - playerSize, state.target.x - playerSize / 2));
     const targetY = Math.max(0, Math.min(HEIGHT - playerSize, state.target.y - playerSize / 2));
     const slide = 1 - Math.pow(0.85, deltaTime * 60);
