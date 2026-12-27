@@ -310,6 +310,12 @@ main {
         border: 2px solid transparent;
         flex: 1;
         max-width: 100px;
+        font: inherit;
+        line-height: inherit;
+        text-align: inherit;
+        color: inherit;
+        margin: 0;
+        appearance: none;
 
         img {
             width: 36px;
@@ -319,17 +325,23 @@ main {
             margin-bottom: 6px;
         }
 
-        p {
+        span {
+            display: block;
             margin: 0;
             font-weight: 600;
             font-size: 0.85rem;
         }
     }
 
+    .Choice:focus-visible {
+        outline: 3px solid var(--text-main);
+        outline-offset: 3px;
+    }
+
     #Rock {
         border-color: var(--player-color);
 
-        p {
+        span {
             color: var(--player-color);
         }
     }
@@ -337,7 +349,7 @@ main {
     #Paper {
         border-color: var(--win-color);
 
-        p {
+        span {
             color: var(--win-color);
         }
     }
@@ -345,7 +357,7 @@ main {
     #Scissors {
         border-color: var(--comp-color);
 
-        p {
+        span {
             color: var(--comp-color);
         }
     }
@@ -410,7 +422,7 @@ main {
             height: 32px;
         }
 
-        p {
+        span {
             font-size: 0.75rem;
         }
     }
