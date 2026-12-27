@@ -132,7 +132,6 @@ function render() {
     "aria-label",
     running ? "Pause timer" : "Start timer",
   );
-  btnStartPause.setAttribute("aria-disabled", "false");
 
   // Page title (tab stays informative)
   document.title = `${formatTime(remaining)} — ${mode === "work" ? "Focus" : "Break"} | Pomodoro Timer`;
@@ -219,7 +218,6 @@ function onSessionEnd() {
 // ── Button & settings handlers ────────────────────────────────────────
 
 btnStartPause.addEventListener("click", () => {
-  if (btnStartPause.getAttribute("aria-disabled") === "true") return;
   if (running) {
     pauseTicking();
   } else {

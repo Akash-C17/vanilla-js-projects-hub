@@ -9,7 +9,7 @@ A clean, accessible Pomodoro Focus Timer built with pure vanilla HTML, CSS, and 
 - ▶️ **Start**, ⏸️ **Pause**, and 🔄 **Reset** controls
 - 🔄 **Auto-switches** from Work → Break (and Break → Work) when the timer reaches zero; waits for you to press Start before counting
 - 🎯 **Timestamp-based accuracy** — uses `Date.now()` end-timestamps instead of naive "subtract 1 second" ticks, so the display stays accurate even when the tab is backgrounded
-- ♿ **Accessible** — `role="status"` live region for announcements, `:focus-visible` outlines, `aria-disabled` on Start/Pause buttons, semantic `<button>` elements, and sufficient colour contrast
+- ♿ **Accessible** — `role="status"` live region for announcements, the remaining time exposed with `role="timer"` and labelled "Time remaining", `:focus-visible` outlines, semantic `<button>` elements, and sufficient colour contrast
 - 🎨 **Respects `prefers-reduced-motion`** — animations are disabled when the user has requested reduced motion
 - 💾 **Scoped localStorage** — settings prefixed with `pomodoro-timer:` as required by the repo rules
 
@@ -31,7 +31,7 @@ When time runs out the timer automatically switches to the next session (Work �
 ## What I Learned
 
 - **`Date.now()` end-timestamps beat `setInterval` drift** — storing when the timer *should* end and subtracting from the current time on every tick gives a display that is immune to tab-throttling and garbage-collection pauses that skew naive "subtract 1 second" timers.
-- **`aria-disabled` vs `disabled`** — using `aria-disabled="true"` keeps buttons keyboard-focusable (important for screen-reader users), whereas the HTML `disabled` attribute silently removes them from the tab order.
+- **`aria-disabled` vs `disabled`** — `aria-disabled="true"` keeps a button keyboard-focusable, whereas the HTML `disabled` attribute silently removes it from the tab order. Start/Pause is never truly unavailable in this timer, so the button has no `aria-disabled` attribute; an attribute that is always `false` tells screen-reader users nothing.
 - **`role="status"` live regions** — a visually-hidden `<div role="status">` lets screen readers announce session changes without interrupting the user; it is the right tool when you need non-intrusive updates (versus `role="alert"` which interrupts immediately).
 - **`prefers-reduced-motion` in CSS** — wrapping animations in `@media (prefers-reduced-motion: no-preference)` lets the browser opt-in to motion rather than opt-out, the safest default for users with vestibular disorders.
 - **Scoped localStorage keys** — prefixing every key with the project folder name (e.g. `pomodoro-timer:lastSession`) prevents collisions when multiple projects share the same origin.

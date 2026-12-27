@@ -146,7 +146,7 @@ button {
   button { transition: background var(--transition), opacity var(--transition); }
 }
 
-button:active:not([aria-disabled="true"]) {
+button:active {
   transform: scale(0.96);
 }
 
@@ -156,12 +156,8 @@ button:active:not([aria-disabled="true"]) {
   color: #fff;
   min-width: 110px;
 }
-#btn-start-pause:hover:not([aria-disabled="true"]) {
+#btn-start-pause:hover {
   background: var(--clr-btn-primary-hover);
-}
-#btn-start-pause[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 /* Secondary: Reset */
