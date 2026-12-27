@@ -99,6 +99,14 @@ const showButton = document.getElementById("showPassword");
 const passwordIn = document.getElementById("userPassword");
 const cnfPassword = document.getElementById("cnfUserPassword");
 
+// Clear a stale mismatch message and border while the confirmation is edited.
+if (cnfPassword) {
+  cnfPassword.addEventListener("input", function () {
+    this.style.borderColor = "var(--border-color)";
+    document.getElementById("cnfPasswordHint").textContent = "";
+  });
+}
+
 if (showButton && passwordIn) {
   showButton.addEventListener("click", function () {
     const isPassword = passwordIn.type === "password";
@@ -107,5 +115,10 @@ if (showButton && passwordIn) {
     if (cnfPassword) cnfPassword.type = isPassword ? "text" : "password";
 
     showButton.textContent = isPassword ? "Hide" : "Show";
+    showButton.setAttribute(
+      "aria-label",
+      isPassword ? "Hide password" : "Show password",
+    );
+    showButton.setAttribute("aria-pressed", isPassword ? "true" : "false");
   });
 }
