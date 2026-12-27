@@ -7,9 +7,11 @@ themeToggle.addEventListener("click", () => {
     themeImage.src =
       "https://cdn-icons-png.flaticon.com/128/10480/10480655.png";
     htmlElement.setAttribute("data-theme", "dark");
+    themeToggle.setAttribute("aria-label", "Switch to light theme");
   } else {
     htmlElement.setAttribute("data-theme", "light");
     themeImage.src = "https://cdn-icons-png.flaticon.com/128/7549/7549325.png";
+    themeToggle.setAttribute("aria-label", "Switch to dark theme");
   }
 });
 
@@ -41,6 +43,10 @@ function renderTasks() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = taskItem.completed;
+    checkbox.setAttribute(
+      "aria-label",
+      `Mark "${taskItem.text}" as ${taskItem.completed ? "not done" : "done"}`
+    );
 
     checkbox.addEventListener("change", () => {
       toDoList[index].completed = checkbox.checked;
@@ -54,29 +60,24 @@ function renderTasks() {
       p.style.textDecoration = "line-through";
     }
 
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-btn";
+    deleteButton.setAttribute("aria-label", `Delete "${taskItem.text}"`);
+
     const delImg = document.createElement("img");
     delImg.src = "https://cdn-icons-png.flaticon.com/128/9790/9790368.png";
-    delImg.alt = "Delete task";
-    delImg.setAttribute("role", "button");
-    delImg.tabIndex = 0;
-    delImg.style.cursor = "pointer";
+    delImg.alt = "";
+    delImg.draggable = false;
+    deleteButton.appendChild(delImg);
 
-    const deleteTask = () => {
+    deleteButton.addEventListener("click", () => {
       toDoList.splice(index, 1);
       saveData();
       renderTasks();
-    };
-
-    delImg.addEventListener("click", deleteTask);
-
-    delImg.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        deleteTask();
-      }
     });
 
-    taskDiv.append(checkbox, p, delImg);
+    taskDiv.append(checkbox, p, deleteButton);
     tasksContainer.appendChild(taskDiv);
   });
 
