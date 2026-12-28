@@ -1,0 +1,9 @@
+{
+  "name": "Audio Player",
+  "description": "A custom responsive audio player with playback controls, a seek bar, volume control, and playlist management.",
+  "author": "mamtaa-dev",
+  "difficulty": "beginner",
+  "tags": ["audio-player", "music", "playlist", "media", "javascript"],
+  "requiresApiKey": false,
+  "contributors": []
+}
