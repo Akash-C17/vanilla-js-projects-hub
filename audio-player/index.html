@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A custom responsive audio player with playback controls, a seek bar, volume control, and playlist management.">
+  <title>Audio Player</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312151f'/%3E%3Cpath d='M13 22V9l10-2v13' fill='none' stroke='%23f5b942' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10.5' cy='22' r='2.8' fill='%23f5b942'/%3E%3Ccircle cx='20.5' cy='20' r='2.8' fill='%23f5b942'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="app-header">
+      <p class="eyebrow">Media &amp; Audio</p>
+      <h1>Audio Player</h1>
+      <p class="app-description">
+        A custom player built on the native HTML audio element, with a seek bar, volume control, and a clickable playlist.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="player-card" id="player" aria-label="Audio player">
+        <div class="artwork" id="artwork" aria-hidden="true">
+          <div class="artwork__glow"></div>
+          <div class="artwork__disc">
+            <span class="artwork__groove artwork__groove--outer"></span>
+            <span class="artwork__groove artwork__groove--middle"></span>
+            <span class="artwork__groove artwork__groove--inner"></span>
+            <span class="artwork__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="track-info">
+          <p class="track-info__eyebrow">Now selected</p>
+          <h2 class="track-info__title" id="trackTitle">No track selected</h2>
+          <p class="track-info__artist" id="trackArtist">Add tracks to the playlist to get started.</p>
+        </div>
+
+        <div class="timeline">
+          <label class="sr-only" for="seekBar">Seek through current track</label>
+          <input class="range seek-bar" id="seekBar" type="range" min="0" max="0" step="1" value="0"
+            aria-label="Seek through current track" disabled>
+          <div class="timeline__times">
+            <span id="currentTime">0:00</span>
+            <span id="totalDuration">--:--</span>
+          </div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Playback controls">
+          <button class="control-btn" id="previousBtn" type="button" aria-label="Play previous track">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="5" width="2.5" height="14" rx="1" fill="currentColor" stroke="none" />
+              <path d="M19 5.5 9 12l10 6.5z" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="control-btn__label">Previous</span>
+          </button>
+
+          <button class="control-btn control-btn--primary" id="playPauseBtn" type="button" aria-label="Play current track">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 4.5v15l13-7.5z" fill="currentColor" />
+            </svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor" />
+              <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor" />
+            </svg>
+            <span class="control-btn__label" id="playPauseLabel">Play</span>
+          </button>
+
+          <button class="control-btn" id="nextBtn" type="button" aria-label="Play next track">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 5.5 15 12 5 18.5z" fill="currentColor" stroke="none" />
+              <rect x="17.5" y="5" width="2.5" height="14" rx="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="control-btn__label">Next</span>
+          </button>
+        </div>
+
+        <div class="volume-row">
+          <button class="volume-btn" id="muteBtn" type="button" aria-label="Mute audio" aria-pressed="false">
+            <svg class="icon icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.5 6a8.5 8.5 0 0 1 0 12" />
+            </svg>
+            <svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" />
+              <path d="m16 9.5 5 5" />
+              <path d="m21 9.5-5 5" />
+            </svg>
+            <span id="muteLabel">Mute</span>
+          </button>
+
+          <label class="sr-only" for="volumeBar">Volume</label>
+          <input class="range volume-bar" id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8"
+            aria-label="Volume">
+          <span class="volume-value" id="volumeValue" aria-hidden="true">80%</span>
+        </div>
+
+        <p class="player-status" id="playerStatus" role="status" aria-live="polite"></p>
+
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+
+      <section class="playlist-card" aria-labelledby="playlistHeading">
+        <div class="playlist-head">
+          <div>
+            <p class="eyebrow">Queue</p>
+            <h2 id="playlistHeading">Playlist</h2>
+          </div>
+          <p class="playlist-count" id="playlistCount">0 tracks</p>
+        </div>
+
+        <ul class="playlist" id="playlist" aria-label="Playlist tracks"></ul>
+        <p class="playlist-empty" id="playlistEmpty" hidden>No playable tracks are available right now.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Sample tracks are streamed from SoundHelix and credited in the README. No installation or build step needed.</p>
+    </footer>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+
+</html>
