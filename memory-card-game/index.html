@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A memory matching game where players flip cards to find eight matching pairs.">
+  <title>Memory Match</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Crect x='8' y='6' width='16' height='20' rx='3' fill='%23ffffff'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%234f46e5' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="app">
+    <section class="game-panel" aria-labelledby="game-title">
+      <header class="game-header">
+        <div class="title-group">
+          <h1 id="game-title">Memory Match</h1>
+          <p class="subtitle">Find all matching pairs.</p>
+        </div>
+        <button id="restartButton" class="btn btn-secondary" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          Restart
+        </button>
+      </header>
+
+      <dl class="stats" aria-label="Game statistics">
+        <div class="stat">
+          <dt class="stat-label">Moves</dt>
+          <dd class="stat-value" id="movesCount">0</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Time</dt>
+          <dd class="stat-value" id="timer" role="timer" aria-label="Elapsed time">00:00</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Matched pairs</dt>
+          <dd class="stat-value">
+            <span id="matchedCount">0</span><span class="stat-total"> / <span id="pairTotal">8</span></span>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="board-area">
+        <div id="cardGrid" class="card-grid" role="group" aria-label="Memory cards"></div>
+
+        <section id="resultPanel" class="result-panel" aria-labelledby="resultTitle"
+          aria-describedby="resultMessage" hidden>
+          <p class="result-badge">Game complete</p>
+          <h2 id="resultTitle" class="result-title">You matched every pair!</h2>
+          <p id="resultMessage" class="result-message"></p>
+          <dl class="result-stats">
+            <div class="result-stat">
+              <dt>Time</dt>
+              <dd id="finalTime">00:00</dd>
+            </div>
+            <div class="result-stat">
+              <dt>Moves</dt>
+              <dd id="finalMoves">0</dd>
+            </div>
+            <div class="result-stat">
+              <dt>Matched pairs</dt>
+              <dd id="finalPairs">0 / 8</dd>
+            </div>
+          </dl>
+          <button id="playAgainButton" class="btn btn-primary" type="button">Play again</button>
+        </section>
+      </div>
+    </section>
+
+    <div id="liveRegion" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="./script.js" defer></script>
+</body>
+
+</html>
