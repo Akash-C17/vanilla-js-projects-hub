@@ -148,6 +148,12 @@ body {
     width: 30px;
 }
 
+.StatusMessage {
+    min-height: 1.2em;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
 .CountOption:hover {
     transform: scale(1.05);
 }
