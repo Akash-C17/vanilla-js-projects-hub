@@ -1,6 +1,6 @@
 # Expense Tracker
 
-A modular personal finance ledger application built with ES modules and localStorage persistence.
+A modular personal finance ledger application built with plain JavaScript files and localStorage persistence.
 
 ## What it does
 - Records income and expense entries with descriptions, dates, and amounts.
@@ -10,13 +10,13 @@ A modular personal finance ledger application built with ES modules and localSto
 - Provides quick clearing and entry deletion options.
 
 ## How to use
-1. Open `index.html` in your web browser (or via a local dev server for ES module support).
+1. Open `index.html` in your web browser. It needs no local server.
 2. Click "Add Income" or "Add Expense" to open the transaction modal.
 3. Fill out the date, amount, category, and description, then confirm.
 4. Review your ledger summary and individual transaction cards in real time.
 
 ## Concepts practiced
-- Modular JavaScript architecture with ES modules
+- JavaScript split into files by purpose, loaded with classic `<script>` tags
 - Form validation and date processing
 - Array aggregation and calculation patterns (`reduce`, `filter`)
 - Scoped Web Storage persistence (`localStorage`)
