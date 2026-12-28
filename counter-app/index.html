@@ -20,7 +20,7 @@
             <h4>A simple counter bulit with Javascript</h4>
         </div>
         <div class="CounterBody">
-            <h1 id="Count">0</h1>
+            <h1 id="Count" aria-live="polite" aria-atomic="true">0</h1>
             <h4>Current Count</h4>
         </div>
         <div class="CountOptions">
@@ -42,6 +42,7 @@
         <div class="CounterMessage">
             <img src="https://img.icons8.com/glyph-neue/64/FFFFFF/security-checked--v1.png" alt="Safety Logo" draggable="false">
             <h5>Count will not go bleow 0</h5>
+            <p id="Status" class="StatusMessage" role="status" aria-live="polite"></p>
         </div>
     </div>
     <script src="script.js"></script>
