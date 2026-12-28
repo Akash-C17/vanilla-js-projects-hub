@@ -1,0 +1,295 @@
+:root {
+  --color-background: #f8f8ed;
+  --color-surface: #fffdf4;
+  --color-surface-soft: #eef2e3;
+  --color-primary: #315b3d;
+  --color-primary-dark: #183629;
+  --color-secondary: #526357;
+  --color-border: #dfe5d3;
+  --color-accent: #a8431a;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow-x: hidden;
+  color: var(--color-primary-dark);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(181, 217, 87, 0.28), transparent 42%),
+    radial-gradient(circle at 88% 88%, rgba(214, 185, 140, 0.25), transparent 45%),
+    var(--color-background);
+}
+
+.app {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 1.75rem);
+  text-align: center;
+}
+
+.app-header {
+  max-width: 32rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.app-description {
+  margin: 0.75rem auto 0;
+  max-width: 30rem;
+  color: var(--color-secondary);
+  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+}
+
+.clock-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3.5vw, 1.9rem);
+  padding: clamp(1.1rem, 4vw, 2.4rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: clamp(1.25rem, 4vw, 2rem);
+  box-shadow:
+    0 24px 60px -30px rgba(24, 54, 41, 0.4),
+    0 2px 6px rgba(24, 54, 41, 0.06);
+}
+
+.clock {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.clock::before {
+  content: "";
+  position: absolute;
+  inset: -0.45rem;
+  border: 1px solid rgba(49, 91, 61, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.clock-face {
+  position: absolute;
+  inset: 0;
+  border: 8px solid var(--color-primary);
+  border: clamp(0.4rem, 2.2cqw, 0.6rem) solid var(--color-primary);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, #fffefa 0%, #f8f5e9 58%, #e9edda 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    inset 0 0.75rem 1.5rem rgba(49, 91, 61, 0.1),
+    0 1rem 2.25rem -0.75rem rgba(24, 54, 41, 0.35);
+}
+
+.hour-marks {
+  position: absolute;
+  inset: 0;
+}
+
+.hour-mark {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--mark) * 30deg));
+}
+
+.hour-mark::before {
+  content: "";
+  position: absolute;
+  top: 3.5%;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  height: clamp(7px, 2.6cqw, 11px);
+  border-radius: 999px;
+  background: var(--color-primary);
+  opacity: 0.55;
+  transform: translateX(-50%);
+}
+
+.hour-number {
+  position: absolute;
+  top: 7.5%;
+  left: 50%;
+  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-size: clamp(0.9rem, 5.2cqw, 1.35rem);
+  font-weight: 600;
+  line-height: 1;
+  transform: translateX(-50%) rotate(calc(var(--mark) * -30deg));
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  z-index: 2;
+  display: block;
+  border-radius: 999px;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotate(var(--rotation, 0deg));
+  will-change: transform;
+}
+
+.hand--hour {
+  width: 7px;
+  width: clamp(5px, 2cqw, 7px);
+  height: 26%;
+  background: var(--color-primary-dark);
+}
+
+.hand--minute {
+  z-index: 3;
+  width: 4.5px;
+  width: clamp(3.5px, 1.25cqw, 5px);
+  height: 36%;
+  background: var(--color-primary);
+}
+
+.hand--second {
+  z-index: 4;
+  width: 2px;
+  height: 42%;
+  background: var(--color-accent);
+}
+
+.hand--second::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 100%;
+  height: 22%;
+  border-radius: 999px;
+  background: inherit;
+  transform: translateX(-50%);
+}
+
+.clock-pivot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 16px;
+  width: clamp(12px, 4.4cqw, 17px);
+  aspect-ratio: 1;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  box-shadow: 0 1px 4px rgba(24, 54, 41, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.clock-pivot::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.time-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.digital-time {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.08em;
+  color: var(--color-primary-dark);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.digital-time__seconds {
+  color: var(--color-accent);
+}
+
+.time-separator {
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+.digital-time__period {
+  align-self: center;
+  margin-left: 0.35em;
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+  background: var(--color-surface-soft);
+  color: var(--color-primary);
+  font-size: 0.45em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+.current-date {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: clamp(0.9rem, 2.4vw, 1rem);
+  letter-spacing: 0.01em;
+}
+
+.app-footer p {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

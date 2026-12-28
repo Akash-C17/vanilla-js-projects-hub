@@ -1,0 +1,9 @@
+{
+  "name": "Analog Clock",
+  "description": "A responsive CSS-based analog clock with dynamically rotating hands and a synchronized digital time display.",
+  "author": "mamtaa-dev",
+  "difficulty": "beginner",
+  "tags": ["analog-clock", "clock", "css", "javascript", "date-time"],
+  "requiresApiKey": false,
+  "contributors": []
+}
