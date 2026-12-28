@@ -30,6 +30,7 @@ No JavaScript frameworks or complex build steps—just pure **HTML5**, **CSS3 / 
 | [Digital Clock](./digital-clock/index.html) | Clean digital clock displaying the current time with live updates every second. | Beginner | `clock` `date` `setinterval` `time` |
 | [Expense Tracker](./expense-tracker/index.html) | Track income and expenses with balance calculations, transaction history, and localStorage persistence. | Intermediate | `finance` `localstorage` `es-modules` `state` |
 | [Login & Signup Form](./login-signup-form/index.html) | Interactive authentication UI featuring tab switching and real-time form validation with regex patterns. | Beginner | `form-validation` `regex` `auth` `tabs` |
+| [Memory Match Card Game](./memory-card-game/index.html) | A memory matching game where players flip cards to find eight matching pairs. | Beginner | `game` `memory` `cards` `javascript` `dom-manipulation` |
 | [Neon Calculator](./calculator/index.html) | Responsive calculator featuring a dual-line LCD display, expression evaluation, and neon glowing effects. | Beginner | `calculator` `math` `keyboard-events` `tailwind` |
 | [Number Guessing Game](./number-guessing-game/index.html) | Guessing game with random number generation, attempt tracking, and high/low feedback hints. | Beginner | `game` `math-random` `conditionals` `inputs` |
 | [Pomodoro Focus Timer](./pomodoro-timer/index.html) | A 25/5 Pomodoro timer with start, pause, reset, and auto-switching between work and break sessions. | Beginner | `timer` `dom` `date` `accessibility` `productivity` |

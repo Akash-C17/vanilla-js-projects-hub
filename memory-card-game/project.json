@@ -1,0 +1,15 @@
+{
+  "name": "Memory Match Card Game",
+  "description": "A memory matching game where players flip cards to find eight matching pairs.",
+  "author": "mamtaa-dev",
+  "difficulty": "beginner",
+  "tags": [
+    "game",
+    "memory",
+    "cards",
+    "javascript",
+    "dom-manipulation"
+  ],
+  "requiresApiKey": false,
+  "contributors": []
+}
