@@ -22,6 +22,7 @@ No JavaScript frameworks or complex build steps—just pure **HTML5**, **CSS3 / 
 | Project | Description | Difficulty | Tags |
 |:--|:--|:--|:--|
 | [Advanced To-Do App](./todo-app/index.html) | Feature-packed to-do app with persistent storage, filter views (All, Active, Completed), and theme switching. | Intermediate | `todo` `localstorage` `filtering` `dark-mode` |
+| [Analog Clock](./analog-clock/index.html) | A responsive CSS-based analog clock with dynamically rotating hands and a synchronized digital time display. | Beginner | `analog-clock` `clock` `css` `javascript` `date-time` |
 | [Basic To-Do App](./basic-todo-app/index.html) | Simple to-do list with task creation, completion toggling, and deletion using direct DOM manipulation. | Beginner | `todo` `dom` `event-listener` `crud` |
 | [BMI Calculator](./bmi-calculator/index.html) | Calculate Body Mass Index with unit conversion, category gauge, and auto-reset after inactivity. | Beginner | `calculator` `bmi` `forms` `validation` |
 | [Cadence Habit Tracker](./habit-tracker/index.html) | A weekly habit grid and consistency tracker with streaks, goal progress, and localStorage persistence. | Intermediate | `habits` `tracker` `localstorage` `streaks` `goals` |
