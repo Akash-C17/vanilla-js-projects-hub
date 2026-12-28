@@ -1,0 +1,15 @@
+{
+  "name": "Dice Roller and Coin Flipper",
+  "description": "An interactive dice roller and coin flipper with smooth CSS animations and result history.",
+  "author": "mamtaa-dev",
+  "difficulty": "beginner",
+  "tags": [
+    "dice",
+    "coin-flipper",
+    "game",
+    "random",
+    "css-animation"
+  ],
+  "requiresApiKey": false,
+  "contributors": []
+}

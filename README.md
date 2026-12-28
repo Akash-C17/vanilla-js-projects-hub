@@ -27,6 +27,7 @@ No JavaScript frameworks or complex build steps—just pure **HTML5**, **CSS3 / 
 | [Cadence Habit Tracker](./habit-tracker/index.html) | A weekly habit grid and consistency tracker with streaks, goal progress, and localStorage persistence. | Intermediate | `habits` `tracker` `localstorage` `streaks` `goals` |
 | [Color Flipper](./color-flipper/index.html) | Switch between preset color themes or generate random hex codes with a single click. | Beginner | `color` `dom` `random` `hex-code` |
 | [Counter App](./counter-app/index.html) | Interactive number counter supporting increment, decrement, and reset with dynamic value-based colors. | Beginner | `counter` `state` `dom` `click-events` |
+| [Dice Roller and Coin Flipper](./dice-roller-coin-flipper/index.html) | An interactive dice roller and coin flipper with smooth CSS animations and result history. | Beginner | `dice` `coin-flipper` `game` `random` `css-animation` |
 | [Digital Clock](./digital-clock/index.html) | Clean digital clock displaying the current time with live updates every second. | Beginner | `clock` `date` `setinterval` `time` |
 | [Expense Tracker](./expense-tracker/index.html) | Track income and expenses with balance calculations, transaction history, and localStorage persistence. | Intermediate | `finance` `localstorage` `es-modules` `state` |
 | [Login & Signup Form](./login-signup-form/index.html) | Interactive authentication UI featuring tab switching and real-time form validation with regex patterns. | Beginner | `form-validation` `regex` `auth` `tabs` |
