@@ -55,6 +55,55 @@
   const cancelEditBtn = document.getElementById("cancelEditBtn");
   const deleteFromDialogBtn = document.getElementById("deleteFromDialogBtn");
 
+  const confirmDialog = document.getElementById("confirmDialog");
+  const confirmDialogForm = document.getElementById("confirmDialogForm");
+  const confirmDialogTitle = document.getElementById("confirmDialogTitle");
+  const confirmDialogMessage = document.getElementById("confirmDialogMessage");
+  const closeConfirmDialogBtn = document.getElementById("closeConfirmDialogBtn");
+  const cancelConfirmBtn = document.getElementById("cancelConfirmBtn");
+  const confirmActionBtn = document.getElementById("confirmActionBtn");
+  const statusAnnouncer = document.getElementById("statusAnnouncer");
+
+  let pendingConfirmAction = null;
+  let confirmReturnFocus = null;
+
+  function announce(message) {
+    if (!statusAnnouncer) return;
+    statusAnnouncer.textContent = "";
+    requestAnimationFrame(() => {
+      statusAnnouncer.textContent = message;
+    });
+  }
+
+  function countWeekCheckIns(days) {
+    let count = 0;
+    const keys = days.map((d) => d.key);
+    state.habits.forEach((habit) => {
+      const map = state.completions[habit.id];
+      if (!map) return;
+      keys.forEach((k) => {
+        if (map[k]) count += 1;
+      });
+    });
+    return count;
+  }
+
+  function openConfirmDialog({ title, message, confirmLabel, onConfirm, returnFocus }) {
+    if (!confirmDialog || confirmDialog.open) return;
+    pendingConfirmAction = onConfirm;
+    confirmReturnFocus = returnFocus || document.activeElement;
+    confirmDialogTitle.textContent = title;
+    confirmDialogMessage.textContent = message;
+    confirmActionBtn.textContent = confirmLabel;
+    confirmDialog.showModal();
+    cancelConfirmBtn.focus();
+  }
+
+  function closeConfirmDialog() {
+    pendingConfirmAction = null;
+    if (confirmDialog.open) confirmDialog.close();
+  }
+
   // Date Utilities (Local timezone safe)
   function toDateKey(date) {
     const y = date.getFullYear();
@@ -448,7 +497,18 @@
     delBtn.title = "Delete habit";
     delBtn.setAttribute("aria-label", `Delete ${habit.name}`);
     delBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>`;
-    delBtn.addEventListener("click", () => deleteHabit(habit.id));
+    delBtn.addEventListener("click", () => {
+      openConfirmDialog({
+        title: "Delete Habit",
+        message: `Delete "${habit.name}" and all of its completion history? This cannot be undone.`,
+        confirmLabel: "Delete Habit",
+        returnFocus: delBtn,
+        onConfirm: () => {
+          deleteHabit(habit.id);
+          announce(`Deleted habit "${habit.name}".`);
+        }
+      });
+    });
 
     actWrap.append(editBtn, delBtn);
     return actWrap;
@@ -459,7 +519,7 @@
     habitTable.hidden = !hasHabits;
     mobileHabitList.hidden = !hasHabits;
     emptyState.hidden = hasHabits;
-    clearWeekBtn.disabled = !hasHabits;
+    clearWeekBtn.disabled = !hasHabits || countWeekCheckIns(days) === 0;
 
     if (!hasHabits) {
       tableHeaderRow.innerHTML = "";
@@ -750,7 +810,37 @@
 
   clearWeekBtn.addEventListener("click", () => {
     const days = getWeekDays(weekOffset);
-    clearCurrentWeek(days);
+    const total = countWeekCheckIns(days);
+    if (total === 0) return;
+    const label = formatWeekRange(days);
+    openConfirmDialog({
+      title: "Clear Week",
+      message: `Remove all ${total} ${total === 1 ? "check-in" : "check-ins"} for ${label}? Habits themselves will be kept.`,
+      confirmLabel: "Clear Week",
+      returnFocus: clearWeekBtn,
+      onConfirm: () => {
+        clearCurrentWeek(days);
+        announce(`Cleared ${total} ${total === 1 ? "check-in" : "check-ins"} for ${label}.`);
+      }
+    });
+  });
+
+  confirmDialogForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const action = pendingConfirmAction;
+    closeConfirmDialog();
+    if (typeof action === "function") action();
+  });
+
+  closeConfirmDialogBtn.addEventListener("click", closeConfirmDialog);
+  cancelConfirmBtn.addEventListener("click", closeConfirmDialog);
+
+  confirmDialog.addEventListener("close", () => {
+    pendingConfirmAction = null;
+    if (confirmReturnFocus && typeof confirmReturnFocus.focus === "function" && confirmReturnFocus.isConnected) {
+      confirmReturnFocus.focus();
+    }
+    confirmReturnFocus = null;
   });
 
   editDialog.addEventListener("close", () => {
@@ -772,8 +862,22 @@
   deleteFromDialogBtn.addEventListener("click", () => {
     if (!editingHabitId) return;
     const id = editingHabitId;
+    const habit = state.habits.find((h) => h.id === id);
+    if (!habit) {
+      closeEditDialog();
+      return;
+    }
     closeEditDialog();
-    deleteHabit(id);
+    openConfirmDialog({
+      title: "Delete Habit",
+      message: `Delete "${habit.name}" and all of its completion history? This cannot be undone.`,
+      confirmLabel: "Delete Habit",
+      returnFocus: habitNameInput,
+      onConfirm: () => {
+        deleteHabit(id);
+        announce(`Deleted habit "${habit.name}".`);
+      }
+    });
   });
 
   // Initial Render

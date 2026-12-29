@@ -7,6 +7,7 @@ A clean, responsive weekly habit tracker built with pure HTML5, CSS3, and vanill
 - **Weekly Habit Matrix**: Check off daily habits across a 7-day Monday–Sunday grid with a highlighted current day column and daily completion totals.
 - **Week Navigation**: Step backward or forward through weeks with arrow controls, jump back to the current week in one click, or swipe left/right on touch devices.
 - **Custom Habits & Goals**: Create habits with a custom name, weekly frequency target (`1d/wk` to `7d/wk`), and accent color, and edit or delete them anytime via a native `<dialog>` modal.
+- **Safe Destructive Actions**: **Clear Week** and **Delete Habit** (from either a row or the edit dialog) ask for confirmation in an accessible native `<dialog>` (no blocking `alert()`/`confirm()`), restore focus on Cancel/Escape, disable **Clear Week** when the current week has no check-ins, and announce outcomes in a polite ARIA live region.
 - **Live Progress & Streaks**: View overall weekly completion percentage, goals hit, today's check-in ratio, interactive daily momentum bars, and consecutive-day streaks.
 - **Responsive Design**: Automatically adapts between a full desktop table and a touch-friendly mobile card layout.
 - **Scoped Local Persistence**: Saves habits and completions automatically to `localStorage` under the `habit-tracker:data` key.
